@@ -1,0 +1,98 @@
+{
+  "name": "hard-phpdoc",
+  "displayName": "Hard PHPDoc",
+  "description": "Gerador automático de PHPDoc com Ctrl+Alt+I",
+  "version": "0.0.1",
+  "type": "module",
+  "publisher": "hard",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "icon": "images/icon.png",
+  "categories": [
+    "Development Tools"
+  ],
+  "activationEvents": [
+    "onCommand:hardphpdoc.generateSelection",
+    "onCommand:hardphpdoc.generateFile"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hardphpdoc.generateSelection",
+        "title": "Hard PHPDoc: Gerar na seleção atual"
+      },
+      {
+        "command": "hardphpdoc.generateFile",
+        "title": "Hard PHPDoc: Gerar para todo o arquivo"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "hardphpdoc.generateSelection",
+        "key": "ctrl+alt+i",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "hardphpdoc.generateFile",
+        "key": "ctrl+shift+alt+i",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Hard PHPDoc Configurações",
+      "properties": {
+        "hardphpdoc.authorName": {
+          "type": "string",
+          "default": "Hard",
+          "description": "Nome do autor"
+        },
+        "hardphpdoc.authorEmail": {
+          "type": "string",
+          "default": "email@dominio.com",
+          "description": "Email"
+        },
+        "hardphpdoc.baseUrl": {
+          "type": "string",
+          "default": "https://url",
+          "description": "URL padrão"
+        },
+        "hardphpdoc.package": {
+          "type": "string",
+          "default": "Controller",
+          "description": "Package padrão"
+        },
+        "hardphpdoc.category": {
+          "type": "string",
+          "default": "Class",
+          "description": "Categoria padrão"
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hardjunior/hard-phpdoc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hardjunior/hard-phpdoc/issues"
+  },
+  "license": "MIT",
+  "scripts": {
+    "package": "vsce package",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepublish": "npm run lint"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.3",
+    "chai": "^4.3.8",
+    "eslint": "^8.57.1",
+    "mocha": "^10.2.0",
+    "php-parser": "^3.2.5",
+    "prettier": "^3.0.0",
+    "vsce": "^2.10.0"
+  }
+}
